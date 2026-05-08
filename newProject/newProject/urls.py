@@ -15,15 +15,24 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.urls import path, re_path
-from hello import views
+from django.urls import path, re_path, include
+from hello.urls import product_patterns, users_patterns
+
 
 urlpatterns = [
-    path('admin/', admin.site.urls),
-    path('', views.index, name='home'),
-    re_path('^about/contact', views.contact, name='contact'),
-    path('about/', views.about, kwargs={"name": "Bob", "age": 30}, name='about'),
-    # re_path(r"^something/\w+/", views.something, name='something'),
-
+    # http://127.0.0.1:8000
+    path('users/', include(users_patterns)),
+    path("products/", include(product_patterns))
 ]
+
+
+
+
+# urlpatterns = [
+#     path('admin/', admin.site.urls),
+#     path('', views.index, name='home'),
+#     re_path('^about/contact', views.contact, name='contact'),
+#     path('about/', views.about, kwargs={"name": "Bob", "age": 30}, name='about'),
+#     # re_path(r"^something/\w+/", views.something, name='something'),
+# ]
 
